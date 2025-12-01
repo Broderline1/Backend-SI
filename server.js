@@ -1,6 +1,5 @@
-// src/app.js
 import express from 'express';
-import cors from 'cors';
+import cors from './src/config/cors.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -16,7 +15,7 @@ import usersRoutes from './src/routes/users.routes.js';
 import { swaggerDocs } from './src/swagger/swagger.routes.js';
 
 const app = express();
-app.use(cors());
+app.use(cors);
 app.use(express.json());
 
 // Swagger
@@ -28,7 +27,7 @@ app.use('/api/protected', protectedRoutes);
 app.use('/api/users', usersRoutes);
 
 // Default
-app.get('/', (req, res) => res.json({ msg: 'Backend funcionando 😎' }));
+app.get('/', (req, res) => res.redirect('/api-docs'));
 
 const start = async () => {
   try {
@@ -38,7 +37,7 @@ const start = async () => {
     await sequelize.sync({ alter: true });
 
     app.listen(process.env.PORT || 8080, () =>
-      console.log(`Server corriendo en el puerto ${process.env.PORT || 8080}`)
+      console.log(`Server corriendo en el puerto ${process.env.SURL}`)
     );
   } catch (err) {
     console.error(err);

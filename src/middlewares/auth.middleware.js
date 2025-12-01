@@ -5,7 +5,7 @@ dotenv.config();
 
 export const verifyToken = (req, res, next) => {
   const authHeader = req.headers['authorization'] || req.headers['Authorization'];
-  if (!authHeader) return res.status(401).json({ msg: 'No token provided' });
+  if (!authHeader) return res.status(401).json({ msg: 'No se proporcionó token' });
 
   const parts = authHeader.split(' ');
   const token = parts.length === 2 ? parts[1] : parts[0];
