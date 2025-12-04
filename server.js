@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from './src/config/cors.js';
 import dotenv from 'dotenv';
+import rateLimiter from 'express-rate-limit';
 dotenv.config();
 
 // DB
@@ -15,6 +16,15 @@ import usersRoutes from './src/routes/users.routes.js';
 import { swaggerDocs } from './src/swagger/swagger.routes.js';
 
 const app = express();
+
+const limiter = rateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.use(limiter);
 app.use(cors);
 app.use(express.json());
 

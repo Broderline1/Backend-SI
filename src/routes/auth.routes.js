@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { register, login } from '../controllers/auth.controller.js';
+import { body, validationResult } from 'express-validator';
 
 /**
  * @openapi
@@ -43,7 +44,16 @@ const router = Router();
  *       500:
  *         description: Error interno del servidor
  */
-router.post('/register', register);
+router.post('/register', [
+  body('username').isAlphanumeric().isLength({ min: 3, max: 30 }),
+  body('email').isEmail(),
+  body('password').isLength({ min: 8, max: 50 }),
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    next();
+  }
+], register);
 
 /**
  * @openapi
