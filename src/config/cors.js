@@ -5,6 +5,8 @@ const corsOptions = {
       'http://localhost:4200', 
       'http://localhost:10000',
       'https://bc3b1dbc7c9f.ngrok-free.app',
+      'https://frontend-si.onrender.com',
+
    ],
    credentials: true,
    allowed_methods: [
