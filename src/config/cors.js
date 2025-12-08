@@ -6,13 +6,24 @@ const corsOptions = {
       'http://localhost:10000',
       'https://bc3b1dbc7c9f.ngrok-free.app',
    ],
-   methods: [
+   credentials: true,
+   allowed_methods: [
       'GET', 
       'POST', 
       'PUT', 
-      'DELETE'
+      'DELETE',
+      'OPTIONS',
+      'PATCH'
    ],
-   credentials: true,
+   allowed_headers: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+      'Accept',
+      'cache-control',
+      'Cache-Control',
+      'ngrok-skip-browser-warning'
+   ]
 };
 
 export default cors(corsOptions);
