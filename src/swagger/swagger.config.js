@@ -23,7 +23,7 @@ const swaggerOptions = {
       },
     },
     servers: [
-      { url: 'http://localhost:10000' }
+      { url: 'https://bc3b1dbc7c9f.ngrok-free.app' }
     ],
     tags: [
       {
