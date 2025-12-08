@@ -46,7 +46,7 @@ const start = async () => {
 
     await sequelize.sync({ alter: true });
 
-    app.listen(process.env.PORT || 8080, () =>
+    app.listen(process.env.PORT || 10000, () =>
       console.log(`Server corriendo en el puerto ${process.env.SURL}`)
     );
   } catch (err) {
