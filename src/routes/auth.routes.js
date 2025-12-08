@@ -45,7 +45,7 @@ const router = Router();
  *         description: Error interno del servidor
  */
 router.post('/register', [
-  body('username').isAlphanumeric().isLength({ min: 3, max: 30 }),
+  body('name').isAlphanumeric().isLength({ min: 3, max: 30 }),
   body('email').isEmail(),
   body('password').isLength({ min: 8, max: 50 }),
   (req, res, next) => {
